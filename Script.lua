@@ -1,0 +1,84 @@
+local player = game.Players.LocalPlayer
+local screenGui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+screenGui.Name = "Auto middle"
+screenGui.IgnoreGuiInset = true
+screenGui.ResetOnSpawn = false
+screenGui.DisplayOrder = 999999
+screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Global
+
+-- Input Blocker
+local blocker = Instance.new("TextButton", screenGui)
+blocker.BackgroundTransparency = 1
+blocker.Size = UDim2.new(1, 0, 1, 0)
+blocker.Position = UDim2.new(0, 0, 0, 0)
+blocker.Modal = true
+blocker.AutoButtonColor = false
+blocker.ZIndex = 9999
+
+-- Black background
+local bg = Instance.new("Frame", screenGui)
+bg.BackgroundColor3 = Color3.new(0, 0, 0)
+bg.Size = UDim2.new(1, 0, 1, 0)
+bg.ZIndex = 1
+
+-- Title
+local title = Instance.new("TextLabel", bg)
+title.Text = "AUTO MIDDLE PET"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+title.Size = UDim2.new(0.6, 0, 0.1, 0)
+title.Position = UDim2.new(0.2, 0, 0.35, 0)
+title.BackgroundTransparency = 1
+title.ZIndex = 2
+
+-- Loading text
+local loadingText = Instance.new("TextLabel", bg)
+loadingText.Text = "Loading please wait"
+loadingText.TextColor3 = Color3.new(1, 1, 1)
+loadingText.TextScaled = true
+loadingText.Font = Enum.Font.Gotham
+loadingText.Size = UDim2.new(0.6, 0, 0.05, 0)
+loadingText.Position = UDim2.new(0.2, 0, 0.45, 0)
+loadingText.BackgroundTransparency = 1
+loadingText.ZIndex = 2
+
+-- Progress bar background
+local barBG = Instance.new("Frame", bg)
+barBG.Size = UDim2.new(0.6, 0, 0.03, 0)
+barBG.Position = UDim2.new(0.2, 0, 0.55, 0)
+barBG.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+barBG.BorderSizePixel = 0
+barBG.ZIndex = 2
+
+-- Bar fill
+local barFill = Instance.new("Frame", barBG)
+barFill.Size = UDim2.new(0, 0, 1, 0)
+barFill.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+barFill.BorderSizePixel = 0
+barFill.ZIndex = 3
+
+-- Percentage text
+local percentText = Instance.new("TextLabel", bg)
+percentText.Text = "1%"
+percentText.TextColor3 = Color3.new(1, 1, 1)
+percentText.TextScaled = true
+percentText.Font = Enum.Font.Gotham
+percentText.Size = UDim2.new(0.2, 0, 0.05, 0)
+percentText.Position = UDim2.new(0.4, 0, 0.6, 0)
+percentText.BackgroundTransparency = 1
+percentText.ZIndex = 2
+
+-- Animate loading bar then load external script
+task.spawn(function()
+    for i = 1, 100 do
+        barFill:TweenSize(UDim2.new(i / 100, 0, 1, 0), "Out", "Linear", 0.02, true)
+        percentText.Text = i .. "%"
+        task.wait(0.16) -- faster loading
+    end
+    task.wait(0.10)
+    screenGui:Destroy()
+
+    -- Load external GUI (⚠️ Only use trusted URLs!)
+    loadstring(game:HttpGet("https://raw.githubusercontent.com/Sai-Dev18/DarkXreverse-/refs/heads/main/Script.lua"))()
+end)
